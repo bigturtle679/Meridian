@@ -56,7 +56,7 @@ export default function AnalyticsPage() {
 
   return (
     <PageTransition>
-      <div className="flex flex-col min-h-[200vh] pt-[30vh]">
+      <div className="flex flex-col min-h-[200vh] pt-28">
         <Header title="Intelligence Node" description="Business metrics and behavioral trends" />
 
         <div className="flex-1 space-y-32 px-4 sm:px-8 lg:px-12 pb-[20vh] max-w-7xl mx-auto w-full">

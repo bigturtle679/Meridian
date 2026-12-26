@@ -1,4 +1,4 @@
-"""Startup verification — lightweight healthcheck for all platform services.
+"""Startup verification - lightweight healthcheck for all platform services.
 
 Usage:
     python scripts/verify_startup.py
@@ -71,7 +71,7 @@ def verify_service(check: dict) -> bool:
     retries = check["retries"]
     delay = check["delay"]
 
-    print(f"  {CYAN}⏳ {name}{NC} — waiting...", end="", flush=True)
+    print(f"  {CYAN}{name}{NC} - waiting...", end="", flush=True)
 
     for _attempt in range(1, retries + 1):
         if check["type"] == "tcp":
@@ -80,12 +80,12 @@ def verify_service(check: dict) -> bool:
             ok = check_http(check["url"])
 
         if ok:
-            print(f"\r  {GREEN}✓  {name}{NC} — healthy" + " " * 20)
+            print(f"\r  {GREEN}[OK]  {name}{NC} - healthy" + " " * 20)
             return True
 
         time.sleep(delay)
 
-    print(f"\r  {RED}✗  {name}{NC} — failed after {retries} retries" + " " * 10)
+    print(f"\r  {RED}[FAIL]  {name}{NC} - failed after {retries} retries" + " " * 10)
     return False
 
 
@@ -99,15 +99,15 @@ def main():
 
     print()
     if all(results):
-        print(f"  {GREEN}✓ All services healthy!{NC}")
-        print(f"  {GREEN}  Dashboard → http://localhost:3000{NC}")
-        print(f"  {GREEN}  API       → http://localhost:8000/docs{NC}")
+        print(f"  {GREEN}[OK] All services healthy!{NC}")
+        print(f"  {GREEN}  Dashboard -> http://localhost:3000{NC}")
+        print(f"  {GREEN}  API       -> http://localhost:8000/docs{NC}")
         print()
         return 0
     else:
         failed = [c["name"] for c, r in zip(CHECKS, results, strict=False) if not r]
-        print(f"  {RED}✗ Failed: {', '.join(failed)}{NC}")
-        print(f"  {YELLOW}  Run 'make logs' to inspect.{NC}")
+        print(f"  {RED}[FAIL] Failed: {', '.join(failed)}{NC}")
+        print(f"  {YELLOW}  Check the service logs for details.{NC}")
         print()
         return 1
 

@@ -9,7 +9,7 @@ const DataFlowScene = lazy(() =>
 
 export function SpatialBackground() {
   return (
-    <div className="fixed inset-0 z-0 pointer-events-none">
+    <div className="absolute inset-x-0 top-0 h-[60vh] z-0 pointer-events-none">
       <Suspense fallback={null}>
         <DataFlowScene className="w-full h-full" />
       </Suspense>

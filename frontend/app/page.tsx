@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { api, queryKeys } from "@/lib/api";
 import { formatNumber, formatDuration, formatRelativeTime, formatCurrency } from "@/lib/format";
+import { SpatialBackground } from "@/components/system/spatial-background";
 import { Header } from "@/components/header";
 import { MetricCard, ChartContainer, ActivityFeed } from "@/components/dashboard";
 import {
@@ -69,6 +70,7 @@ export default function OverviewPage() {
 
   return (
     <div className="flex flex-col min-h-[300vh]">
+      <SpatialBackground />
       <Header title="Meridian Spatial" description="Overview & Telemetry" />
 
       {/* Scrolling Content over the 3D scene */}

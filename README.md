@@ -72,22 +72,24 @@ graph LR
 
 ## Dashboard
 
+These screenshots show the local Olist warehouse. Freshness alerts reflect the time since the last import. The throughput chart covers the last seven days and can be empty between runs.
+
 <table>
   <tr>
     <td><strong>Overview</strong> — Pipeline runs, throughput, revenue trend, live activity feed</td>
     <td><strong>Pipeline</strong> — Task durations, success rates, throughput timeline, run history</td>
   </tr>
   <tr>
-    <td><img src="docs/assets/overview.png" alt="Overview Dashboard" width="100%"></td>
-    <td><img src="docs/assets/pipeline.png" alt="Pipeline Monitoring" width="100%"></td>
+    <td><a href="docs/assets/overview.png"><img src="docs/assets/overview.png" alt="Overview with system metrics and revenue" width="100%"></a></td>
+    <td><a href="docs/assets/pipeline.png"><img src="docs/assets/pipeline.png" alt="Pipeline success rate and task durations" width="100%"></a></td>
   </tr>
   <tr>
     <td><strong>Analytics</strong> — Revenue trends, order volume, customer growth, geographic distribution</td>
     <td><strong>Data Quality</strong> — Source freshness, row counts, stale source detection</td>
   </tr>
   <tr>
-    <td><img src="docs/assets/analytics.png" alt="Data Analytics" width="100%"></td>
-    <td><img src="docs/assets/quality.png" alt="Data Quality" width="100%"></td>
+    <td><a href="docs/assets/analytics.png"><img src="docs/assets/analytics.png" alt="Monthly revenue and order volume" width="100%"></a></td>
+    <td><a href="docs/assets/quality.png"><img src="docs/assets/quality.png" alt="Data quality and freshness by source" width="100%"></a></td>
   </tr>
 </table>
 
@@ -129,7 +131,33 @@ graph LR
 
 ## Quick Start
 
-### Docker (recommended)
+### Windows without Docker
+
+Install [uv](https://docs.astral.sh/uv/), Node.js with npm (tested with Node 24), and PostgreSQL. Start PostgreSQL on localhost port 5432 and create an `ecommerce` database. From PowerShell in the repository root, run the one-time setup.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Start-Meridian.ps1 -Setup
+```
+
+Setup installs x64 Python 3.12 through uv so the pinned pandas and psycopg2 wheels work on Windows ARM64 with x64 emulation. It creates an isolated `.venv-local`, installs the pipeline and API dependencies, and runs `npm ci`. It preserves an existing `.env`. Stop the frontend before rerunning setup.
+
+Edit `.env` with your PostgreSQL credentials and `DATASET_PATH`. For a new warehouse, put the nine Olist CSVs in that directory and run the following once. Enrichment contacts ViaCEP and uses `EXCHANGE_RATE_API_KEY` for currency rates. Leave the key blank to skip FX requests.
+
+```powershell
+.\.venv-local\Scripts\python.exe -X utf8 -m ingestion.batch.ingest_csv
+.\.venv-local\Scripts\python.exe -X utf8 -m ingestion.api.ingest_api
+.\.venv-local\Scripts\python.exe -X utf8 -m scripts.materialize_models
+```
+
+For everyday use, start the API and dashboard in the background with one command.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Start-Meridian.ps1
+```
+
+Open the [dashboard](http://localhost:3000) or [API docs](http://localhost:8000/docs). The launcher checks PostgreSQL, FastAPI and Next.js. Look in `logs/local-*.log` for startup errors. Airflow, Prometheus and Grafana are separate optional services.
+
+### Docker
 
 ```bash
 git clone https://github.com/bigturtle679/E-Commerce_DataAnalytics_Platform.git
@@ -154,8 +182,8 @@ make enrich          # run ViaCEP + FX enrichment
 ### Local Development
 
 ```bash
-pip install -r requirements.txt
-cd frontend && npm install && cd ..
+python -m pip install -r requirements.txt -r api/requirements.txt
+cd frontend && npm ci && cd ..
 
 # Load data
 python -m ingestion.batch.ingest_csv

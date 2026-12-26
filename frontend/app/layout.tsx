@@ -3,7 +3,6 @@ import { Outfit, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { FloatingDock } from "@/components/navigation/floating-dock";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
-import { SpatialBackground } from "@/components/system/spatial-background";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -35,7 +34,6 @@ export default function RootLayout({
       <body className="min-h-full flex font-sans text-foreground bg-background">
         <Providers>
           <SmoothScroll>
-            <SpatialBackground />
             <FloatingDock />
             <main className="w-full flex-1 min-h-screen relative z-10 pb-24">
               {children}

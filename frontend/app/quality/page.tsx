@@ -60,7 +60,7 @@ export default function QualityPage() {
 
   return (
     <PageTransition>
-      <div className="flex flex-col min-h-[200vh] pt-[30vh]">
+      <div className="flex flex-col min-h-[200vh] pt-28">
         <Header title="Data Quality Matrix" description="Freshness, row counts, and pipeline integrity" />
 
         <div className="flex-1 space-y-32 px-4 sm:px-8 lg:px-12 pb-[20vh] max-w-7xl mx-auto w-full">
