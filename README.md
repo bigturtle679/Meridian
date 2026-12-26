@@ -2,7 +2,7 @@
 
 **Production-grade e-commerce data platform — from ingestion to insight.**
 
-[![CI](https://github.com/bigturtle679/E-Commerce_DataAnalytics_Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/bigturtle679/E-Commerce_DataAnalytics_Platform/actions)
+[![CI](https://github.com/bigturtle679/Meridian/actions/workflows/ci.yml/badge.svg)](https://github.com/bigturtle679/Meridian/actions)
 ![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
@@ -160,8 +160,8 @@ Open the [dashboard](http://localhost:3000) or [API docs](http://localhost:8000/
 ### Docker
 
 ```bash
-git clone https://github.com/bigturtle679/E-Commerce_DataAnalytics_Platform.git
-cd E-Commerce_DataAnalytics_Platform
+git clone https://github.com/bigturtle679/Meridian.git
+cd Meridian
 
 # Place Olist CSVs in ./dataset/
 # Start core services
@@ -311,6 +311,25 @@ A realistic production deployment for this platform:
 | **Stack** | `make up` · `make down` · `make rebuild` · `make clean` |
 | **Pipeline** | `make ingest` · `make enrich` · `make transform` · `make seed` |
 | **Operations** | `make logs` · `make status` · `make verify` · `make psql` · `make airflow` · `make monitoring` |
+
+### Local checks
+
+Run the frontend checks from the repository root after installing dependencies. Stop the dev server before building in the same directory.
+
+```bash
+npm --prefix frontend audit
+npm --prefix frontend run lint
+npm --prefix frontend run typecheck
+npm --prefix frontend run build
+```
+
+The full Python suite needs a populated PostgreSQL warehouse. In a separate Python 3.12 environment, install the test dependencies and fetch the dbt packages first. The tests read PostgreSQL settings from the environment or the project `.env`.
+
+```bash
+python -m pip install -r requirements.txt pytest dbt-core==1.10.23 dbt-postgres==1.11.0
+dbt deps --project-dir dbt_project --profiles-dir dbt_project
+python -m pytest tests -q
+```
 
 ### CI/CD
 
